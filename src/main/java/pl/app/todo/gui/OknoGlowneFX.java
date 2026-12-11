@@ -27,7 +27,7 @@ public class OknoGlowneFX extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        primaryStage.setTitle("Menedżer Zadań - JavaFX");
+        primaryStage.setTitle("Menedżer Zadań ");
 
         // 1. Panel górny (siatka na formularz)
         GridPane panelWprowadzania = new GridPane();

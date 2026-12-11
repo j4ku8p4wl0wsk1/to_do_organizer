@@ -1,0 +1,65 @@
+@startuml
+package pl.app.todo.exceptions {
+  class NieprawidlowaDataException
+  class BrakZadaniaException
+}
+
+package pl.app.todo.model {
+  interface Wyszukiwalny {
+    + pasujeDo(String fraza): boolean
+  }
+
+  enum Status { OCZEKUJACE, W_TRAKCIE, UKONCZONE }
+  enum Priorytet { NISKI, SREDNI, WYSOKI, PILNY }
+
+  class Kategoria {
+    - String nazwa
+    + Kategoria(String nazwa)
+    + getNazwa(): String
+  }
+
+  class Uzytkownik {
+    - String imie
+    - String nazwisko
+    + Uzytkownik(String imie, String nazwisko)
+  }
+
+  abstract class ElementHarmonogramu {
+    # {static} int licznikElementow
+    # int id
+    # String tytul
+    # LocalDateTime termin
+    + ElementHarmonogramu(String tytul)
+    + {static} pobierzLiczbeUtworzonych(): int
+    + {abstract} wyswietlSzczegoly(): void
+    + ustawTermin(LocalDateTime termin): void
+  }
+
+  class Zadanie extends ElementHarmonogramu {
+    - Status status
+    - Priorytet priorytet
+    - Kategoria kategoria
+  }
+
+  class Wydarzenie extends ElementHarmonogramu {
+    - int czasTrwaniaMinuty
+    - String lokalizacja
+  }
+}
+
+package pl.app.todo.logic {
+  class MenedzerZadan {
+    - List<ElementHarmonogramu> elementy
+    + dodaj(ElementHarmonogramu e): void
+    + pobierzWszystkie(): List<ElementHarmonogramu>
+    + wyszukaj(String fraza): List<ElementHarmonogramu>
+  }
+}
+
+Wyszukiwalny <|.. ElementHarmonogramu
+ElementHarmonogramu "1" o-- "1" Uzytkownik
+Zadanie "1" *-- "1" Status
+Zadanie "1" *-- "1" Priorytet
+Zadanie "1" o-- "1" Kategoria
+MenedzerZadan "1" *-- "*" ElementHarmonogramu
+@enduml
